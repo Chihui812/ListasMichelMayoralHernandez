@@ -77,6 +77,18 @@ internal class Program
                             Console.WriteLine("Lista llenada");
                             break;
                         }
+                    case 7:
+                        {
+                            MiListaEnlazada pares = lista.ObtenerPares();
+                            Console.WriteLine(pares);
+                            break;
+                        }
+                    case 8:
+                        {
+                            MiListaEnlazada primos = lista.ObtenerPrimos();
+                            Console.WriteLine(primos);
+                            break;
+                        }
                     case 15:
                         {
                             Console.WriteLine("Adios");
