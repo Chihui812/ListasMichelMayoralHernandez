@@ -5,6 +5,18 @@ internal class Program
 {
     static MiListaEnlazada lista = new MiListaEnlazada();
 
+
+    static void MostrarSiEsChica()
+    {
+        if (lista.Cantidad <= 100)
+        {
+            Console.WriteLine(lista);
+        }
+        else
+        {
+            Console.WriteLine("(Lista de " + lista.Cantidad + " elementos, no se muestra)");
+        }
+    }
     private static void Main(string[] args)
     {
         int opcion = 0;
@@ -151,6 +163,49 @@ internal class Program
                             MostrarTiempo(reloj);
                             break;
                         }
+                        case 12:
+                    {
+                        Console.WriteLine("Antes:");
+                        MostrarSiEsChica();
+
+                        Stopwatch reloj = Stopwatch.StartNew();
+                        lista.OrdenamientoBurbuja();
+                        reloj.Stop();
+
+                        Console.WriteLine("Despues:");
+                        MostrarSiEsChica();
+                        MostrarTiempo(reloj);
+                        break;
+                    }
+                    case 13:
+                    {
+                        Console.WriteLine("Antes:");
+                        MostrarSiEsChica();
+
+                        Stopwatch reloj = Stopwatch.StartNew();
+                        lista.OrdenamientoSeleccion();
+                        reloj.Stop();
+
+                        Console.WriteLine("Despues:");
+                        MostrarSiEsChica();
+                        MostrarTiempo(reloj);
+                        break;
+                    }
+                    case 14:
+                    {
+                        Console.WriteLine("Antes:");
+                        MostrarSiEsChica();
+
+                        Stopwatch reloj = Stopwatch.StartNew();
+                        lista.OrdenamientoInsercion();
+                        reloj.Stop();
+
+                        Console.WriteLine("Despues:");
+                        MostrarSiEsChica();
+                        MostrarTiempo(reloj);
+                        break;
+                    }
+
                     case 15:
                         {
                             Console.WriteLine("Adios");
